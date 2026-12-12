@@ -1,0 +1,176 @@
+name: Build and Publish S922X-J Signed APT Repository
+
+on:
+  workflow_dispatch:
+    inputs:
+      mesa_release_tag:
+        description: "S922X-J/mesa release tag to package"
+        type: string
+        default: "nightly"
+      ucm_ref:
+        description: "S922X-J/alsa-ucm-conf branch or SHA"
+        type: string
+        default: "ugoos-am6b-plus"
+      meta_ref:
+        description: "S922X-J/linux-ugoos-am6b branch or SHA (for patches/ffmpeg)"
+        type: string
+        default: "main"
+      rebuild_ffmpeg:
+        description: "Force rebuild of Ubuntu Noble FFmpeg 6.1.1 .debs even if cached"
+        type: boolean
+        default: false
+  push:
+    branches:
+      - main
+    paths:
+      - "keys/**"
+      - "scripts/**"
+      - "web/**"
+      - ".github/workflows/publish-apt.yml"
+  schedule:
+    # Weekly refresh (Sunday 06:00 UTC) to pick up latest Mesa nightly & Ubuntu FFmpeg updates
+    - cron: "0 6 * * 0"
+
+concurrency:
+  group: s922x-j-apt-publish
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    name: Build & Publish Noble arm64 APT Repo
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 120
+    env:
+      MESA_TAG: ${{ inputs.mesa_release_tag || 'nightly' }}
+      UCM_REF: ${{ inputs.ucm_ref || 'ugoos-am6b-plus' }}
+      META_REF: ${{ inputs.meta_ref || 'main' }}
+      FORCE_FFMPEG: ${{ inputs.rebuild_ffmpeg || false }}
+
+    steps:
+      - name: Checkout S922X-J/apt
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Install APT packaging and signing tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            apt-utils \
+            ca-certificates \
+            curl \
+            dpkg-dev \
+            gnupg \
+            gpgv \
+            xz-utils
+
+      - name: Checkout S922X-J/alsa-ucm-conf and S922X-J/linux-ugoos-am6b
+        shell: bash
+        run: |
+          set -euo pipefail
+          fetch_repo() {
+            local url="$1" ref="$2" dest="$3"
+            rm -rf "${dest}"
+            mkdir -p "${dest}"
+            git -C "${dest}" init -q
+            git -C "${dest}" remote add origin "${url}"
+            git -C "${dest}" fetch --depth 1 origin "${ref}"
+            git -C "${dest}" checkout -q FETCH_HEAD
+          }
+          fetch_repo "https://github.com/S922X-J/alsa-ucm-conf.git" "${UCM_REF}" work/alsa-ucm-conf
+          fetch_repo "https://github.com/S922X-J/linux-ugoos-am6b.git" "${META_REF}" work/linux-ugoos-am6b
+
+      - name: Compute FFmpeg build cache key (Ubuntu source version + patch SHA)
+        id: ffkey
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -f /etc/apt/sources.list.d/ubuntu.sources ]; then
+            sudo sed -i 's/^Types: deb$/Types: deb deb-src/' /etc/apt/sources.list.d/ubuntu.sources
+          fi
+          sudo apt-get update -qq
+          ubuntu_ver=$(apt-cache showsrc ffmpeg | awk '/^Version:/ {print $2; exit}')
+          patch_sha=$(sha256sum work/linux-ugoos-am6b/patches/ffmpeg/0001-*.patch | awk '{print substr($1,1,16)}')
+          echo "Ubuntu Noble ffmpeg version: ${ubuntu_ver}, patch sha: ${patch_sha}"
+          echo "key=s922x-j-ffmpeg-noble-arm64-${ubuntu_ver}-${patch_sha}" >> "${GITHUB_OUTPUT}"
+
+      - name: Restore cached FFmpeg Noble arm64 .debs
+        id: ffcache
+        if: env.FORCE_FFMPEG != 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: work/ffmpeg-debs
+          key: ${{ steps.ffkey.outputs.key }}
+
+      - name: Build patched Ubuntu Noble FFmpeg 6.1.1 .debs (zero DV code)
+        if: steps.ffcache.outputs.cache-hit != 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p work/ffmpeg-debs work/ffmpeg-build
+          sudo bash scripts/build-ffmpeg-debs.sh \
+            "${PWD}/work/ffmpeg-debs" \
+            "${PWD}/work/linux-ugoos-am6b/patches/ffmpeg" \
+            "${PWD}/work/ffmpeg-build" \
+            "$(nproc)"
+          sudo chown -R "$(id -u):$(id -g)" work/ffmpeg-debs
+
+      - name: Save FFmpeg Noble arm64 .debs to cache
+        if: steps.ffcache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        continue-on-error: true
+        with:
+          path: work/ffmpeg-debs
+          key: ${{ steps.ffkey.outputs.key }}
+
+      - name: Download S922X-J/mesa panvk tarball and verify SHA-256
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p work/mesa
+          base_url="https://github.com/S922X-J/mesa/releases/download/${MESA_TAG}"
+          curl -fsSL "${base_url}/mesa-panvk-bifrost-v7-arm64.tar.xz" -o work/mesa/mesa-panvk-bifrost-v7-arm64.tar.xz
+          curl -fsSL "${base_url}/SHA256SUMS" -o work/mesa/SHA256SUMS
+          (cd work/mesa && sha256sum -c SHA256SUMS)
+
+      - name: Build s922x-j-archive-keyring, s922x-j-alsa-ucm-conf, and s922x-j-mesa-panvk .debs
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist/debs
+          cp -p work/ffmpeg-debs/*.deb dist/debs/
+          bash scripts/build-keyring-deb.sh dist/debs
+          bash scripts/build-ucm2-deb.sh dist/debs work/alsa-ucm-conf
+          bash scripts/build-mesa-deb.sh dist/debs work/mesa/mesa-panvk-bifrost-v7-arm64.tar.xz
+          ls -lh dist/debs/
+
+      - name: Assemble, sign, and verify APT repository
+        env:
+          APT_GPG_PRIVATE_KEY: ${{ secrets.APT_GPG_PRIVATE_KEY }}
+          APT_GPG_PASSPHRASE: ${{ secrets.APT_GPG_PASSPHRASE }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash scripts/build-apt-repo.sh dist/debs dist/repo
+
+      - name: Publish single-commit orphan gh-pages branch
+        if: github.event_name != 'pull_request'
+        shell: bash
+        run: |
+          set -euo pipefail
+          PUB=$(mktemp -d)
+          trap 'rm -rf -- "${PUB}"' EXIT
+          cp -a dist/repo/. "${PUB}/"
+          cd "${PUB}"
+          git init -b gh-pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Publish signed S922X-J Noble arm64 APT repo (${GITHUB_SHA:0:8})"
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git push --force origin gh-pages

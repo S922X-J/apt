@@ -1,0 +1,10 @@
+build/
+dist/
+work/
+repo/
+*.deb
+*.changes
+*.buildinfo
+*.ddeb
+*.tar.xz
+.DS_Store
