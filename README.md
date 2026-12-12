@@ -40,7 +40,7 @@ sudo apt-get install -y s922x-j-archive-keyring s922x-j-alsa-ucm-conf s922x-j-me
 | :--- | :--- | :--- | :--- |
 | **`s922x-j-archive-keyring`** | `all` | `S922X-J/apt` | Installs `/usr/share/keyrings/s922x-j-archive-keyring.gpg`, DEB822 `/etc/apt/sources.list.d/s922x-j.sources`, and `/etc/apt/preferences.d/s922x-j.pref` (`Origin: S922X-J`, priority `650`). |
 | **`s922x-j-alsa-ucm-conf`** | `all` | `S922X-J/alsa-ucm-conf` (`ugoos-am6b-plus`) | Additive `/usr/share/alsa/ucm2/Amlogic/ugoos-am6b-plus/*` + `conf.d/axg-sound-card/UGOOS-AM6B-PLUS.conf` (`Enhances: alsa-ucm-conf`, zero file conflicts with Ubuntu `alsa-ucm-conf`). |
-| **`s922x-j-mesa-panvk`** | `arm64` | `S922X-J/mesa` (`panvk-bifrost-v7` nightly) | Self-contained `/usr/local/lib/aarch64-linux-gnu` runtime + `/etc/ld.so.conf.d/00-s922x-j-mesa.conf` + `/usr/share/vulkan/icd.d/00-s922x-j-panfrost_icd.aarch64.json` symlink. Zero file conflicts with Ubuntu Mesa packages; survives `apt upgrade`; zero env vars required for `vulkaninfo`. |
+| **`s922x-j-mesa-panvk`** | `arm64` | `S922X-J/mesa` (`panvk-bifrost-v7` nightly) | Self-contained `/usr/local/lib/aarch64-linux-gnu` runtime + `/etc/ld.so.conf.d/00-s922x-j-mesa.conf` + `/usr/local/share/vulkan/icd.d/panfrost_icd.aarch64.json` (auto-discovered via default `XDG_DATA_DIRS`). Zero file conflicts with Ubuntu Mesa packages; survives `apt upgrade`; zero env vars required for `vulkaninfo`. |
 | **`ffmpeg` + `libav*`** | `arm64` | Ubuntu Noble `ffmpeg` 6.1.1 + `S922X-J/linux-ugoos-am6b` `patches/ffmpeg/` | Native Ubuntu Noble rebuild with generic V4L2-M2M `VIDIOC_EXPBUF` `DRM_PRIME` + Amlogic `AM21C10`/`AM21C` scatter FBC (`+am6b1` version suffix, priority `650`, zero DV code). |
 
 ## Repository Publishing & Secrets
