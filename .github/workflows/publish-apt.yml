@@ -15,6 +15,10 @@ on:
         description: "S922X-J/linux-ugoos-am6b branch or SHA (for patches/ffmpeg)"
         type: string
         default: "main"
+      vkmark_ref:
+        description: "vkmark/vkmark branch or SHA to package"
+        type: string
+        default: "master"
       rebuild_ffmpeg:
         description: "Force rebuild of Ubuntu Noble FFmpeg 6.1.1 .debs even if cached"
         type: boolean
@@ -47,6 +51,7 @@ jobs:
       MESA_TAG: ${{ inputs.mesa_release_tag || 'nightly' }}
       UCM_REF: ${{ inputs.ucm_ref || 'ugoos-am6b-plus' }}
       META_REF: ${{ inputs.meta_ref || 'main' }}
+      VKMARK_REF: ${{ inputs.vkmark_ref || 'master' }}
       FORCE_FFMPEG: ${{ inputs.rebuild_ffmpeg || false }}
 
     steps:
@@ -62,28 +67,43 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
             apt-utils \
+            binutils \
+            build-essential \
             ca-certificates \
             curl \
             dpkg-dev \
             gnupg \
             gpgv \
+            libassimp-dev \
+            libdrm-dev \
+            libgbm-dev \
+            libglm-dev \
+            libvulkan-dev \
+            libwayland-dev \
+            libxcb-icccm4-dev \
+            libxcb1-dev \
+            meson \
+            ninja-build \
+            pkg-config \
+            wayland-protocols \
             xz-utils
 
-      - name: Checkout S922X-J/alsa-ucm-conf and S922X-J/linux-ugoos-am6b
+      - name: Checkout S922X-J/alsa-ucm-conf, S922X-J/linux-ugoos-am6b, and vkmark/vkmark
         shell: bash
         run: |
           set -euo pipefail
           fetch_repo() {
-            local url="$1" ref="$2" dest="$3"
+            local url="$1" ref="$2" dest="$3" depth="${4:-1}"
             rm -rf "${dest}"
             mkdir -p "${dest}"
             git -C "${dest}" init -q
             git -C "${dest}" remote add origin "${url}"
-            git -C "${dest}" fetch --depth 1 origin "${ref}"
+            git -C "${dest}" fetch --depth "${depth}" origin "${ref}"
             git -C "${dest}" checkout -q FETCH_HEAD
           }
           fetch_repo "https://github.com/S922X-J/alsa-ucm-conf.git" "${UCM_REF}" work/alsa-ucm-conf
           fetch_repo "https://github.com/S922X-J/linux-ugoos-am6b.git" "${META_REF}" work/linux-ugoos-am6b
+          fetch_repo "https://github.com/vkmark/vkmark.git" "${VKMARK_REF}" work/vkmark 50
 
       - name: Compute FFmpeg build cache key (Ubuntu source version + patch SHA)
         id: ffkey
@@ -138,7 +158,7 @@ jobs:
           curl -fsSL "${base_url}/SHA256SUMS" -o work/mesa/SHA256SUMS
           (cd work/mesa && sha256sum -c SHA256SUMS)
 
-      - name: Build s922x-j-archive-keyring, s922x-j-alsa-ucm-conf, and s922x-j-mesa-panvk .debs
+      - name: Build s922x-j-archive-keyring, s922x-j-alsa-ucm-conf, s922x-j-mesa-panvk, and vkmark .debs
         shell: bash
         run: |
           set -euo pipefail
@@ -147,6 +167,7 @@ jobs:
           bash scripts/build-keyring-deb.sh dist/debs
           bash scripts/build-ucm2-deb.sh dist/debs work/alsa-ucm-conf
           bash scripts/build-mesa-deb.sh dist/debs work/mesa/mesa-panvk-bifrost-v7-arm64.tar.xz
+          bash scripts/build-vkmark-deb.sh dist/debs work/vkmark
           ls -lh dist/debs/
 
       - name: Assemble, sign, and verify APT repository
