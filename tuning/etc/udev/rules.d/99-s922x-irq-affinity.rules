@@ -1,0 +1,5 @@
+# Re-apply big-core IRQ affinity when key S922X-J peripherals bind or rebind.
+ACTION=="add|bind", SUBSYSTEM=="net", KERNEL=="eth*|end*|enp*", RUN+="/usr/local/sbin/s922x-irq-affinity.sh --apply"
+ACTION=="add|bind", SUBSYSTEM=="drm", KERNEL=="renderD*", RUN+="/usr/local/sbin/s922x-irq-affinity.sh --apply"
+ACTION=="add|bind", SUBSYSTEM=="video4linux", KERNEL=="video*", RUN+="/usr/local/sbin/s922x-irq-affinity.sh --apply"
+ACTION=="add|bind", SUBSYSTEM=="platform", DRIVER=="xhci-hcd", RUN+="/usr/local/sbin/s922x-irq-affinity.sh --apply"

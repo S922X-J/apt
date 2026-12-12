@@ -40,15 +40,18 @@ Signed-By: /usr/share/keyrings/s922x-j-archive-keyring.gpg
 EOF
 
 sudo apt-get update
-sudo apt-get install -y s922x-j-archive-keyring s922x-j-alsa-ucm-conf s922x-j-mesa-panvk ffmpeg</code></pre>
+sudo apt-get install -y s922x-j-archive-keyring s922x-j-alsa-ucm-conf s922x-j-tuning s922x-j-mesa-panvk ffmpeg</code></pre>
 
   <h2>Packages</h2>
   <table>
     <thead><tr><th>Package</th><th>Arch</th><th>Description</th></tr></thead>
     <tbody>
-      <tr><td><code>s922x-j-archive-keyring</code></td><td><code>all</code></td><td>Archive GPG keyring, DEB822 source list, and APT pin (<code>Origin: S922X-J</code>, priority 650).</td></tr>
+      <tr><td><code>s922x-j-archive-keyring</code></td><td><code>all</code></td><td>Archive GPG keyring, DEB822 source list, APT pin (<code>Origin: S922X-J</code>, priority 650), and FFmpeg pin (priority 1001).</td></tr>
       <tr><td><code>s922x-j-alsa-ucm-conf</code></td><td><code>all</code></td><td><code>UGOOS-AM6B-PLUS</code> ALSA UCM2 profile (HDMI LPCM, HDMI IEC958/HBR, TOSLINK, ES8388 Line).</td></tr>
-      <tr><td><code>s922x-j-mesa-panvk</code></td><td><code>arm64</code></td><td>Mesa Panfrost + <code>panvk</code> Bifrost v7 (<code>Mali-G52</code>, UAPI 1.7) under <code>/usr/local</code> with <code>ld.so.conf.d</code> + Vulkan ICD registration.</td></tr>
+      <tr><td><code>s922x-j-tuning</code></td><td><code>all</code></td><td>Cortex-A73 big-core IRQ affinity (GPU/VDEC/Ethernet/USB3), persistent Mesa shader cache defaults, and reference Wayland overlay <code>mpv</code> profile.</td></tr>
+      <tr><td><code>s922x-j-wlroots-cage</code></td><td><code>arm64</code></td><td>Patched <code>wlroots 0.19</code> + <code>cage</code> kiosk in isolated RPATH prefix (<code>/usr/local/lib/s922x-j-wlroots</code>) with DRM atomic OVERLAY direct scanout and explicit sync.</td></tr>
+      <tr><td><code>s922x-j-mesa-panvk</code></td><td><code>arm64</code></td><td>GLVND-enabled, zero-LLVM, LTO Mesa Panfrost + <code>panvk</code> Bifrost v7 (<code>Mali-G52</code>, UAPI 1.7) under <code>/usr/local</code> with <code>ld.so.conf.d</code> + Vulkan ICD registration.</td></tr>
+      <tr><td><code>vkmark</code></td><td><code>arm64</code></td><td>Fresh upstream <code>vkmark</code> (<code>2025.01+git</code>) with <code>VK_KHR_display</code> and Vulkan sync fixes.</td></tr>
       <tr><td><code>ffmpeg</code> / <code>libav*</code></td><td><code>arm64</code></td><td>Ubuntu Noble FFmpeg 6.1.1 rebuilt with generic V4L2-M2M <code>DRM_PRIME</code> + Amlogic <code>AM21C10</code>/<code>AM21C</code> scatter FBC.</td></tr>
     </tbody>
   </table>

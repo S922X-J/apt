@@ -12,15 +12,27 @@ on:
         type: string
         default: "ugoos-am6b-plus"
       meta_ref:
-        description: "S922X-J/linux-ugoos-am6b branch or SHA (for patches/ffmpeg)"
+        description: "S922X-J/linux-ugoos-am6b branch or SHA (for patches/ffmpeg and patches/wlroots+cage)"
         type: string
         default: "main"
       vkmark_ref:
         description: "vkmark/vkmark branch or SHA to package"
         type: string
         default: "master"
+      wlroots_tag:
+        description: "wlroots upstream git tag to build for s922x-j-wlroots-cage"
+        type: string
+        default: "0.19.3"
+      cage_tag:
+        description: "cage upstream git tag to build for s922x-j-wlroots-cage"
+        type: string
+        default: "v0.2.1"
       rebuild_ffmpeg:
         description: "Force rebuild of Ubuntu Noble FFmpeg 6.1.1 .debs even if cached"
+        type: boolean
+        default: false
+      rebuild_wlroots_cage:
+        description: "Force rebuild of s922x-j-wlroots-cage .deb even if cached"
         type: boolean
         default: false
   push:
@@ -29,6 +41,7 @@ on:
     paths:
       - "keys/**"
       - "scripts/**"
+      - "tuning/**"
       - "web/**"
       - ".github/workflows/publish-apt.yml"
   schedule:
@@ -52,7 +65,10 @@ jobs:
       UCM_REF: ${{ inputs.ucm_ref || 'ugoos-am6b-plus' }}
       META_REF: ${{ inputs.meta_ref || 'main' }}
       VKMARK_REF: ${{ inputs.vkmark_ref || 'master' }}
+      WLR_TAG: ${{ inputs.wlroots_tag || '0.19.3' }}
+      CAGE_TAG: ${{ inputs.cage_tag || 'v0.2.1' }}
       FORCE_FFMPEG: ${{ inputs.rebuild_ffmpeg || false }}
+      FORCE_WLROOTS: ${{ inputs.rebuild_wlroots_cage || false }}
 
     steps:
       - name: Checkout S922X-J/apt
@@ -72,16 +88,30 @@ jobs:
             ca-certificates \
             curl \
             dpkg-dev \
+            glslang-tools \
             gnupg \
             gpgv \
+            hwdata \
             libassimp-dev \
+            libdisplay-info-dev \
             libdrm-dev \
+            libegl-dev \
+            libexpat1-dev \
             libgbm-dev \
+            libgles2-mesa-dev \
             libglm-dev \
+            libglvnd-dev \
+            libinput-dev \
+            liblcms2-dev \
+            libpixman-1-dev \
+            libseat-dev \
+            libudev-dev \
             libvulkan-dev \
             libwayland-dev \
             libxcb-icccm4-dev \
             libxcb1-dev \
+            libxkbcommon-dev \
+            libxml2-dev \
             meson \
             ninja-build \
             pkg-config \
@@ -148,6 +178,60 @@ jobs:
           path: work/ffmpeg-debs
           key: ${{ steps.ffkey.outputs.key }}
 
+      - name: Compute wlroots+cage build cache key (upstream tags + patch series SHA)
+        id: wlrkey
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -f work/linux-ugoos-am6b/patches/wlroots/series ] && [ -f work/linux-ugoos-am6b/patches/cage/series ]; then
+            patch_sha=$(
+              (
+                cat work/linux-ugoos-am6b/patches/wlroots/series work/linux-ugoos-am6b/patches/cage/series
+                while IFS= read -r p; do
+                  [ -z "${p}" ] || [[ "${p}" == \#* ]] && continue
+                  cat "work/linux-ugoos-am6b/patches/wlroots/${p}"
+                done < work/linux-ugoos-am6b/patches/wlroots/series
+                while IFS= read -r p; do
+                  [ -z "${p}" ] || [[ "${p}" == \#* ]] && continue
+                  cat "work/linux-ugoos-am6b/patches/cage/${p}"
+                done < work/linux-ugoos-am6b/patches/cage/series
+              ) | sha256sum | awk '{print substr($1,1,16)}'
+            )
+            echo "enabled=true" >> "${GITHUB_OUTPUT}"
+            echo "key=s922x-j-wlroots-cage-noble-arm64-${WLR_TAG}-${CAGE_TAG}-${patch_sha}" >> "${GITHUB_OUTPUT}"
+          else
+            echo "wlroots/cage patch series not present in work/linux-ugoos-am6b/patches; skipping s922x-j-wlroots-cage"
+            echo "enabled=false" >> "${GITHUB_OUTPUT}"
+          fi
+
+      - name: Restore cached s922x-j-wlroots-cage arm64 .deb
+        id: wlrcache
+        if: steps.wlrkey.outputs.enabled == 'true' && env.FORCE_WLROOTS != 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: work/wlroots-debs
+          key: ${{ steps.wlrkey.outputs.key }}
+
+      - name: Build patched wlroots + cage .deb (private RPATH, zero DV code)
+        if: steps.wlrkey.outputs.enabled == 'true' && steps.wlrcache.outputs.cache-hit != 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p work/wlroots-debs work/wlroots-build
+          bash scripts/build-wlroots-cage-deb.sh \
+            "${PWD}/work/wlroots-debs" \
+            "${PWD}/work/linux-ugoos-am6b/patches" \
+            "" \
+            "${PWD}/work/wlroots-build"
+
+      - name: Save s922x-j-wlroots-cage arm64 .deb to cache
+        if: steps.wlrkey.outputs.enabled == 'true' && steps.wlrcache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        continue-on-error: true
+        with:
+          path: work/wlroots-debs
+          key: ${{ steps.wlrkey.outputs.key }}
+
       - name: Download S922X-J/mesa panvk tarball and verify SHA-256
         shell: bash
         run: |
@@ -158,14 +242,18 @@ jobs:
           curl -fsSL "${base_url}/SHA256SUMS" -o work/mesa/SHA256SUMS
           (cd work/mesa && sha256sum -c SHA256SUMS)
 
-      - name: Build s922x-j-archive-keyring, s922x-j-alsa-ucm-conf, s922x-j-mesa-panvk, and vkmark .debs
+      - name: Build s922x-j-archive-keyring, s922x-j-alsa-ucm-conf, s922x-j-tuning, s922x-j-mesa-panvk, and vkmark .debs
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p dist/debs
           cp -p work/ffmpeg-debs/*.deb dist/debs/
+          if [ -d work/wlroots-debs ] && ls work/wlroots-debs/*.deb >/dev/null 2>&1; then
+            cp -p work/wlroots-debs/*.deb dist/debs/
+          fi
           bash scripts/build-keyring-deb.sh dist/debs
           bash scripts/build-ucm2-deb.sh dist/debs work/alsa-ucm-conf
+          bash scripts/build-tuning-deb.sh dist/debs
           bash scripts/build-mesa-deb.sh dist/debs work/mesa/mesa-panvk-bifrost-v7-arm64.tar.xz
           bash scripts/build-vkmark-deb.sh dist/debs work/vkmark
           ls -lh dist/debs/
