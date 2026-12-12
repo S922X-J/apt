@@ -174,8 +174,27 @@ meson setup "${CAGE_SRC}/build" "${CAGE_SRC}" \
 ninja -C "${CAGE_SRC}/build" -j"$(nproc)"
 DESTDIR="${STAGE_ROOT}" ninja -C "${CAGE_SRC}/build" install
 
-# Automated packaging guards: private RPATH isolation, zero system conflicts, zero LLVM bloat.
-CAGE_BIN="${STAGE_ROOT}/usr/local/bin/cage"
+PKG_ROOT="${WORK_DIR}/deb-pkg"
+rm -rf "${PKG_ROOT}"
+mkdir -p "${PKG_ROOT}/DEBIAN"
+cp -a "${STAGE_ROOT}/." "${PKG_ROOT}/"
+
+# Strip build/development files pulled in by wlroots and its fallback subprojects
+# (wayland, wayland-protocols, pixman) so this runtime package never ships
+# /usr/local/bin/wayland-scanner, /usr/local/include/*, pkgconfig, or static libs.
+rm -rf \
+    "${PKG_ROOT}/usr/local/include" \
+    "${PKG_ROOT}/usr/local/share/wayland-protocols" \
+    "${PKG_ROOT}/usr/local/share/wayland" \
+    "${PKG_ROOT}/usr/local/share/pkgconfig" \
+    "${PKG_ROOT}/usr/local/share/aclocal" \
+    "${PKG_ROOT}${PRIVATE_LIBDIR}/pkgconfig"
+find "${PKG_ROOT}/usr/local/bin" -mindepth 1 -maxdepth 1 ! -name 'cage' -exec rm -rf {} +
+find "${PKG_ROOT}${PRIVATE_LIBDIR}" -type f \( -name '*.a' -o -name '*.la' \) -delete
+
+# Automated packaging guards: private RPATH isolation, zero dev leaks,
+# zero system/Mesa conflicts, and zero LLVM runtime bloat.
+CAGE_BIN="${PKG_ROOT}/usr/local/bin/cage"
 [ -x "${CAGE_BIN}" ] || { echo "ERROR: missing ${CAGE_BIN}" >&2; exit 1; }
 if ! readelf -d "${CAGE_BIN}" | grep -Eq "(RUNPATH|RPATH).*${PRIVATE_LIBDIR}"; then
     echo "ERROR: ${CAGE_BIN} missing RUNPATH/RPATH ${PRIVATE_LIBDIR}" >&2
@@ -183,27 +202,33 @@ if ! readelf -d "${CAGE_BIN}" | grep -Eq "(RUNPATH|RPATH).*${PRIVATE_LIBDIR}"; t
     exit 1
 fi
 
-for forbidden_dir in \
-    "${STAGE_ROOT}/usr/lib" \
-    "${STAGE_ROOT}/usr/bin" \
-    "${STAGE_ROOT}/usr/local/lib/aarch64-linux-gnu"; do
-    if [ -e "${forbidden_dir}" ]; then
-        echo "ERROR: staged package contains forbidden path ${forbidden_dir} (conflicts with system/Mesa packages)" >&2
+for forbidden_path in \
+    "${PKG_ROOT}/usr/lib" \
+    "${PKG_ROOT}/usr/bin" \
+    "${PKG_ROOT}/usr/local/lib/aarch64-linux-gnu" \
+    "${PKG_ROOT}/usr/local/bin/wayland-scanner" \
+    "${PKG_ROOT}/usr/local/include" \
+    "${PKG_ROOT}/usr/local/share/wayland-protocols" \
+    "${PKG_ROOT}/usr/local/share/pkgconfig" \
+    "${PKG_ROOT}${PRIVATE_LIBDIR}/pkgconfig"; do
+    if [ -e "${forbidden_path}" ]; then
+        echo "ERROR: staged package contains forbidden path ${forbidden_path}" >&2
         exit 1
     fi
 done
+
+if find "${PKG_ROOT}" -type f \( -name '*.a' -o -name '*.pc' -o -name '*.h' \) | grep -q .; then
+    echo "ERROR: staged runtime package contains leaked development files:" >&2
+    find "${PKG_ROOT}" -type f \( -name '*.a' -o -name '*.pc' -o -name '*.h' \) >&2
+    exit 1
+fi
 
 while IFS= read -r -d '' elf; do
     if readelf -d "${elf}" 2>/dev/null | grep -E 'NEEDED.*lib(LLVM|clang)'; then
         echo "ERROR: unexpected LLVM runtime dependency in ${elf}" >&2
         exit 1
     fi
-done < <(find "${STAGE_ROOT}" -type f \( -name 'cage' -o -name '*.so*' \) -print0)
-
-PKG_ROOT="${WORK_DIR}/deb-pkg"
-rm -rf "${PKG_ROOT}"
-mkdir -p "${PKG_ROOT}/DEBIAN"
-cp -a "${STAGE_ROOT}/." "${PKG_ROOT}/"
+done < <(find "${PKG_ROOT}" -type f \( -name 'cage' -o -name '*.so*' \) -print0)
 
 INSTALLED_SIZE=$(du -sk "${PKG_ROOT}" | awk '{print $1}')
 cat > "${PKG_ROOT}/DEBIAN/control" <<EOF

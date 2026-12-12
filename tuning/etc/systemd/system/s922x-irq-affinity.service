@@ -1,6 +1,6 @@
 [Unit]
 Description=Pin S922X-J GPU, VDEC, Ethernet, and USB3 IRQs onto big Cortex-A73 cores
-After=multi-user.target network-online.target
+After=network-online.target systemd-udev-settle.service
 Wants=network-online.target
 
 [Service]

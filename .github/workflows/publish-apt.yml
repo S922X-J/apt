@@ -251,7 +251,7 @@ jobs:
           if [ -d work/wlroots-debs ] && ls work/wlroots-debs/*.deb >/dev/null 2>&1; then
             cp -p work/wlroots-debs/*.deb dist/debs/
           fi
-          bash scripts/build-keyring-deb.sh dist/debs
+          bash scripts/build-keyring-deb.sh dist/debs work/linux-ugoos-am6b/patches/ffmpeg/s922x-j-ffmpeg.pref
           bash scripts/build-ucm2-deb.sh dist/debs work/alsa-ucm-conf
           bash scripts/build-tuning-deb.sh dist/debs
           bash scripts/build-mesa-deb.sh dist/debs work/mesa/mesa-panvk-bifrost-v7-arm64.tar.xz
