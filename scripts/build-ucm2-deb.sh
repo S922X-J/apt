@@ -19,7 +19,7 @@ UCM_CONF_LINK="${UCM_SRC_DIR}/ucm2/conf.d/axg-sound-card/UGOOS-AM6B-PLUS.conf"
 
 if [ -z "${VERSION}" ]; then
     SHORT_SHA=$(git -C "${UCM_SRC_DIR}" rev-parse --short=8 HEAD 2>/dev/null || echo "local")
-    DATE_STAMP=$(date -u +%Y%m%d)
+    DATE_STAMP=$(date -u +%Y%m%d%H%M)
     VERSION="1.2.12+s922xj.${DATE_STAMP}.git${SHORT_SHA}"
 fi
 

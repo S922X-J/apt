@@ -20,7 +20,7 @@ PKG_REV="${PKG_REV:-2}"
 
 if [ -z "${VERSION}" ]; then
     TAR_SHORT=$(sha256sum "${MESA_TARBALL}" | awk '{print substr($1,1,8)}')
-    DATE_STAMP=$(date -u +%Y%m%d)
+    DATE_STAMP=$(date -u +%Y%m%d%H%M)
     VERSION="27.0.0~git${DATE_STAMP}.${TAR_SHORT}-${PKG_REV}"
 fi
 
