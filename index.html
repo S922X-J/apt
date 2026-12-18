@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>S922X-J Signed APT Repository (Ubuntu Noble arm64)</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 820px; margin: 2.5rem auto; padding: 0 1.25rem; line-height: 1.55; }
+    pre, code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    pre { padding: 1rem; border-radius: 8px; overflow-x: auto; background: rgba(127,127,127,0.12); }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { text-align: left; padding: 0.5rem 0.75rem; border-bottom: 1px solid rgba(127,127,127,0.25); }
+    a { color: inherit; }
+  </style>
+</head>
+<body>
+  <h1>S922X-J Signed APT Repository</h1>
+  <p>Ubuntu 24.04 (<code>noble</code>) <code>arm64</code> packages for the <strong>Ugoos AM6B+ (Amlogic S922X-J)</strong> mainline Linux bring-up. Zero proprietary binaries; zero userspace Dolby Vision code.</p>
+
+  <h2>Signing Key</h2>
+  <ul>
+    <li><strong>UID:</strong> <code>S922X-J Archive Signing Key &lt;releases@s922x-j.github.io&gt;</code></li>
+    <li><strong>Fingerprint:</strong> <code>A0C2 E72F D2A1 D2DF B549 EB84 0EE2 EEF2 B2B4 12AB</code></li>
+    <li><strong>Downloads:</strong> <a href="s922x-j-archive-keyring.gpg">s922x-j-archive-keyring.gpg</a> | <a href="s922x-j-archive-keyring.asc">s922x-j-archive-keyring.asc</a></li>
+  </ul>
+
+  <h2>Setup on Armbian Noble (arm64)</h2>
+  <pre><code>sudo install -d -m 0755 /usr/share/keyrings
+curl -fsSL https://s922x-j.github.io/apt/s922x-j-archive-keyring.gpg \
+  | sudo tee /usr/share/keyrings/s922x-j-archive-keyring.gpg >/dev/null
+
+cat &lt;&lt;'EOF' | sudo tee /etc/apt/sources.list.d/s922x-j.sources >/dev/null
+Types: deb
+URIs: https://s922x-j.github.io/apt
+Suites: noble
+Components: main
+Architectures: arm64
+Signed-By: /usr/share/keyrings/s922x-j-archive-keyring.gpg
+EOF
+
+sudo apt-get update
+sudo apt-get install -y s922x-j-archive-keyring s922x-j-alsa-ucm-conf s922x-j-tuning s922x-j-mesa-panvk ffmpeg</code></pre>
+
+  <h2>Packages</h2>
+  <table>
+    <thead><tr><th>Package</th><th>Arch</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td><code>s922x-j-archive-keyring</code></td><td><code>all</code></td><td>Archive GPG keyring, DEB822 source list, APT pin (<code>Origin: S922X-J</code>, priority 650), and FFmpeg pin (priority 1001).</td></tr>
+      <tr><td><code>s922x-j-alsa-ucm-conf</code></td><td><code>all</code></td><td><code>UGOOS-AM6B-PLUS</code> ALSA UCM2 profile (HDMI LPCM, HDMI IEC958/HBR, TOSLINK, ES8388 Line).</td></tr>
+      <tr><td><code>s922x-j-tuning</code></td><td><code>all</code></td><td>Cortex-A73 big-core IRQ affinity (GPU/VDEC/Ethernet/USB3), persistent Mesa shader cache defaults, and reference Wayland overlay <code>mpv</code> profile.</td></tr>
+      <tr><td><code>s922x-j-wlroots-cage</code></td><td><code>arm64</code></td><td>Patched <code>wlroots 0.19</code> + <code>cage</code> kiosk in isolated RPATH prefix (<code>/usr/local/lib/s922x-j-wlroots</code>) with DRM atomic OVERLAY direct scanout and explicit sync.</td></tr>
+      <tr><td><code>s922x-j-mesa-panvk</code></td><td><code>arm64</code></td><td>GLVND-enabled, zero-LLVM, LTO Mesa Panfrost + <code>panvk</code> Bifrost v7 (<code>Mali-G52</code>, UAPI 1.7) under <code>/usr/local</code> with <code>ld.so.conf.d</code> + Vulkan ICD registration.</td></tr>
+      <tr><td><code>vkmark</code></td><td><code>arm64</code></td><td>Fresh upstream <code>vkmark</code> (<code>2025.01+git</code>) with <code>VK_KHR_display</code> and Vulkan sync fixes.</td></tr>
+      <tr><td><code>ffmpeg</code> / <code>libav*</code></td><td><code>arm64</code></td><td>Ubuntu Noble FFmpeg 6.1.1 rebuilt with generic V4L2-M2M <code>DRM_PRIME</code> + Amlogic <code>AM21C10</code>/<code>AM21C</code> scatter FBC.</td></tr>
+    </tbody>
+  </table>
+
+  <p>Project hub: <a href="https://s922x-j.github.io/">https://s922x-j.github.io/</a> | Source: <a href="https://github.com/S922X-J/apt">github.com/S922X-J/apt</a></p>
+</body>
+</html>

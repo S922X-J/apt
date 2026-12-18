@@ -1,0 +1,552 @@
+Package: ffmpeg
+Architecture: arm64
+Version: 7:6.1.1-3ubuntu5+am6b21
+Multi-Arch: foreign
+Priority: optional
+Section: video
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Debian Multimedia Maintainers <debian-multimedia@lists.debian.org>
+Installed-Size: 2565
+Depends: libavcodec60 (>= 7:6.1), libavdevice60 (>= 7:6.0), libavfilter9 (>= 7:6.0), libavformat60 (>= 7:6.0), libavutil58 (>= 7:6.0), libc6 (>= 2.35), libpostproc57 (>= 7:6.0), libsdl2-2.0-0 (>= 2.0.12), libswresample4 (>= 7:6.0), libswscale7 (>= 7:6.0)
+Suggests: ffmpeg-doc
+Filename: pool/main/f/ffmpeg/ffmpeg_6.1.1-3ubuntu5+am6b21_arm64.deb
+Size: 1888962
+MD5sum: 0859f6d869d6353865d16fce0de7b5f0
+SHA1: d3877d487355b03491d2219c96e5e1acac3ba82e
+SHA256: 9ff939a8da066275acfb601660c89afadc5006a6689f9f074b72924a3217478b
+SHA512: 6580bf175355451ed9c7ae467c00290aa1e7bc3f3acdf03e6494fa490fbdf21305405a3b04fce19c76caeda808ee9a8e974ba0bf6fead95a5593015b2d47d370
+Homepage: https://ffmpeg.org/
+Description: Tools for transcoding, streaming and playing of multimedia files
+ FFmpeg is the leading multimedia framework, able to decode, encode, transcode,
+ mux, demux, stream, filter and play pretty much anything that humans and
+ machines have created. It supports the most obscure ancient formats up to the
+ cutting edge.
+ .
+ This package contains:
+  * ffmpeg: a command line tool to convert multimedia files between formats
+  * ffplay: a simple media player based on SDL and the FFmpeg libraries
+  * ffprobe: a simple multimedia stream analyzer
+  * qt-faststart: a utility to rearrange Quicktime files
+
+Package: libavcodec-extra
+Architecture: arm64
+Version: 7:6.1.1-3ubuntu5+am6b21
+Multi-Arch: same
+Priority: optional
+Section: metapackages
+Source: ffmpeg
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Debian Multimedia Maintainers <debian-multimedia@lists.debian.org>
+Installed-Size: 58
+Depends: libavcodec-extra60 (= 7:6.1.1-3ubuntu5+am6b21)
+Filename: pool/main/liba/libavcodec-extra/libavcodec-extra_6.1.1-3ubuntu5+am6b21_arm64.deb
+Size: 24490
+MD5sum: d7d5d962f6c61fb57825f4cf9d760988
+SHA1: c4a9eb51db6ba3e78a91e5b5ceccbb0bef5080bb
+SHA256: 4e1931078b78105541e836ef0e0a692f5f8eec85294066bd3340781633be54ce
+SHA512: e1148b9f1d5f47541588e1ed45bf2c010d70e35a39ad8ab5e52934afefdd3499a322c237c89ba67d2096abd74888b12667beb25d76d41575c213c27eb2046daf
+Homepage: https://ffmpeg.org/
+Description: FFmpeg library with extra codecs (metapackage)
+ FFmpeg is the leading multimedia framework, able to decode, encode, transcode,
+ mux, demux, stream, filter and play pretty much anything that humans and
+ machines have created. It supports the most obscure ancient formats up to the
+ cutting edge.
+ .
+ This metapackage depends on the latest version of the libavcodec variant
+ that offers additional codec support. Application packages can depend
+ on it if they require or suggest this variant in a robust manner.
+
+Package: libavcodec-extra60
+Architecture: arm64
+Version: 7:6.1.1-3ubuntu5+am6b21
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: ffmpeg
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Debian Multimedia Maintainers <debian-multimedia@lists.debian.org>
+Installed-Size: 14161
+Provides: libavcodec60 (= 7:6.1.1-3ubuntu5+am6b21)
+Depends: libaom3 (>= 3.2.0), libaribb24-0t64 (>= 1.0.3), libavutil58 (= 7:6.1.1-3ubuntu5+am6b21), libc6 (>= 2.35), libcairo2 (>= 1.2.4), libcodec2-1.2 (>= 1.2.0), libdav1d7 (>= 1.1.0), libglib2.0-0t64 (>= 2.12.0), libgsm1 (>= 1.0.18), libjxl0.7 (>= 0.7.0), liblzma5 (>= 5.1.1alpha+20120614), libmp3lame0 (>= 3.100), libopencore-amrnb0 (>= 0.1.6), libopencore-amrwb0 (>= 0.1.6), libopenjp2-7 (>= 2.0.0), libopus0 (>= 1.1), librav1e0 (>= 0.5.1), librsvg2-2 (>= 2.52.5), libshine3 (>= 3.1.0), libsnappy1v5 (>= 1.1.10), libspeex1 (>= 1.2~), libsvtav1enc1d1 (>= 1.7.0+dfsg), libswresample4 (>= 7:6.0), libtheora0 (>= 1.0), libtwolame0 (>= 0.3.10), libva2 (>= 2.9.0), libvo-amrwbenc0 (>= 0.1.3), libvorbis0a (>= 1.1.2), libvorbisenc2 (>= 1.1.2), libvpx9 (>= 1.12.0), libwebp7 (>= 1.3.2), libwebpmux3 (>= 1.3.2), libx264-164 (>= 2:0.164.3108+git31e19f9), libx265-199 (>= 3.5), libxvidcore4 (>= 1.2.2), libzvbi0t64 (>= 0.2.35), zlib1g (>= 1:1.2.0)
+Suggests: libcuda1, libnvcuvid1, libnvidia-encode1
+Conflicts: libavcodec60
+Filename: pool/main/liba/libavcodec-extra60/libavcodec-extra60_6.1.1-3ubuntu5+am6b21_arm64.deb
+Size: 5785428
+MD5sum: d323718bdd850ffcc704d8d271d46737
+SHA1: aef24284c8e23b7d30e774bdceb40bbc2663abf1
+SHA256: e1728b8f1acfc7f8b76d43735f964d23431ea59d357c84e8ffaf002c32b8e27f
+SHA512: cc3b38a41280344147140d0d9c1f7a9c8353ff1029c126686065aff5accf6370392734fa7a1859346369423773050c37111f6b8a581da0ac0bac93685b6af6dd
+Homepage: https://ffmpeg.org/
+Description: FFmpeg library with additional de/encoders for audio/video codecs
+ FFmpeg is the leading multimedia framework, able to decode, encode, transcode,
+ mux, demux, stream, filter and play pretty much anything that humans and
+ machines have created. It supports the most obscure ancient formats up to the
+ cutting edge.
+ .
+ This library provides a generic encoding/decoding framework and
+ contains multiple decoders and encoders for audio, video and subtitle streams,
+ and several bitstream filters.
+ .
+ The shared architecture provides various services ranging from bit stream I/O
+ to DSP optimizations, and makes it suitable for implementing robust and fast
+ codecs as well as for experimentation.
+ .
+ This package replaces the libavcodec60 package and contains the
+ following additional codecs:
+ .
+  * ARIB STD-B24 Captions (Subtitle Decoder)
+  * OpenCORE Adaptive Multi-Rate (AMR) Narrow-Band (Encoder/Decoder)
+  * OpenCORE Adaptive Multi-Rate (AMR) Wide-Band (Decoder)
+  * Android VisualOn Adaptive Multi-Rate (AMR) Wide-Band (Encoder)
+ .
+ Because this package links against libraries that are licensed under
+ Apache License 2.0, the resulting binaries are distributed under the
+ GPL version 3 or later.
+
+Package: libavcodec60
+Architecture: arm64
+Version: 7:6.1.1-3ubuntu5+am6b21
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: ffmpeg
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Debian Multimedia Maintainers <debian-multimedia@lists.debian.org>
+Installed-Size: 14161
+Depends: libaom3 (>= 3.2.0), libavutil58 (= 7:6.1.1-3ubuntu5+am6b21), libc6 (>= 2.35), libcairo2 (>= 1.2.4), libcodec2-1.2 (>= 1.2.0), libdav1d7 (>= 1.1.0), libglib2.0-0t64 (>= 2.12.0), libgsm1 (>= 1.0.18), libjxl0.7 (>= 0.7.0), liblzma5 (>= 5.1.1alpha+20120614), libmp3lame0 (>= 3.100), libopenjp2-7 (>= 2.0.0), libopus0 (>= 1.1), librav1e0 (>= 0.5.1), librsvg2-2 (>= 2.52.5), libshine3 (>= 3.1.0), libsnappy1v5 (>= 1.1.10), libspeex1 (>= 1.2~), libsvtav1enc1d1 (>= 1.7.0+dfsg), libswresample4 (>= 7:6.0), libtheora0 (>= 1.0), libtwolame0 (>= 0.3.10), libva2 (>= 2.9.0), libvorbis0a (>= 1.1.2), libvorbisenc2 (>= 1.1.2), libvpx9 (>= 1.12.0), libwebp7 (>= 1.3.2), libwebpmux3 (>= 1.3.2), libx264-164 (>= 2:0.164.3108+git31e19f9), libx265-199 (>= 3.5), libxvidcore4 (>= 1.2.2), libzvbi0t64 (>= 0.2.35), zlib1g (>= 1:1.2.0)
+Suggests: libcuda1, libnvcuvid1, libnvidia-encode1
+Filename: pool/main/liba/libavcodec60/libavcodec60_6.1.1-3ubuntu5+am6b21_arm64.deb
+Size: 5779924
+MD5sum: 92fa058c338a5cc9c3c94a3c8d9d20e7
+SHA1: 8fc503fbd4371cc83b14ff96c7ead7f28a60a35d
+SHA256: 1bdbba6b8004f3bd807b33c10bdf7c71b66791dbc942068b73130f838a5b3215
+SHA512: c02a61fa8a31e73a038ca7e7ea10b907a982e2eaa918fdf7d1f5eb06e2115d13336cfd82f6f81e293b6db2c795bdc85b6bd0ae6a997a3ecff40fb22c4331a241
+Homepage: https://ffmpeg.org/
+Description: FFmpeg library with de/encoders for audio/video codecs - runtime files
+ FFmpeg is the leading multimedia framework, able to decode, encode, transcode,
+ mux, demux, stream, filter and play pretty much anything that humans and
+ machines have created. It supports the most obscure ancient formats up to the
+ cutting edge.
+ .
+ This library provides a generic encoding/decoding framework and
+ contains multiple decoders and encoders for audio, video and subtitle streams,
+ and several bitstream filters.
+ .
+ The shared architecture provides various services ranging from bit stream I/O
+ to DSP optimizations, and makes it suitable for implementing robust and fast
+ codecs as well as for experimentation.
+ .
+ This package contains the runtime files.
+
+Package: libavdevice60
+Architecture: arm64
+Version: 7:6.1.1-3ubuntu5+am6b21
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: ffmpeg
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Debian Multimedia Maintainers <debian-multimedia@lists.debian.org>
+Installed-Size: 258
+Depends: libasound2t64 (>= 1.0.16), libavc1394-0 (>= 0.5.3), libavcodec60 (>= 7:6.0), libavfilter9 (>= 7:6.0), libavformat60 (= 7:6.1.1-3ubuntu5+am6b21), libavutil58 (= 7:6.1.1-3ubuntu5+am6b21), libc6 (>= 2.34), libcaca0 (>= 0.99.beta20), libcdio-cdda2t64 (>= 10.2+2.0.0), libcdio-paranoia2t64 (>= 10.2+2.0.0), libdc1394-25 (>= 2.2.6), libdrm2 (>= 2.4.101), libgl1, libiec61883-0 (>= 1.2.0), libjack-jackd2-0 (>= 1.9.10+20150825) | libjack-0.125, libopenal1 (>= 1.14), libpulse0 (>= 0.99.1), libraw1394-11 (>= 2.1.2), libsdl2-2.0-0 (>= 2.0.12), libx11-6, libxcb-shape0, libxcb-shm0, libxcb-xfixes0, libxcb1, libxext6, libxv1
+Filename: pool/main/liba/libavdevice60/libavdevice60_6.1.1-3ubuntu5+am6b21_arm64.deb
+Size: 89860
+MD5sum: 1375fd740a956e3d3bef3c5bc36b909d
+SHA1: 702830f3cbb38262b7da8bcb972abb76b9374c8e
+SHA256: 6a0fcfa6209c29476e770071a77ca6ed542dd36fc88a3a2fe4b60ca8e46bdd6c
+SHA512: dc30e80d17b770d8ea778ca74ec40b1f4701f8dab361ce58c107e8cb442f80e36105c759c8e261dd121c777661b84ca6bae423573e33d2656a0adfe68c61c6d1
+Homepage: https://ffmpeg.org/
+Description: FFmpeg library for handling input and output devices - runtime files
+ FFmpeg is the leading multimedia framework, able to decode, encode, transcode,
+ mux, demux, stream, filter and play pretty much anything that humans and
+ machines have created. It supports the most obscure ancient formats up to the
+ cutting edge.
+ .
+ This library provides a generic framework for grabbing from and rendering to
+ many common multimedia input/output devices, and supports several input and
+ output devices, including Video4Linux2, VfW, DShow, and ALSA.
+ .
+ This package contains the runtime files.
+
+Package: libavfilter-extra
+Architecture: arm64
+Version: 7:6.1.1-3ubuntu5+am6b21
+Multi-Arch: same
+Priority: optional
+Section: metapackages
+Source: ffmpeg
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Debian Multimedia Maintainers <debian-multimedia@lists.debian.org>
+Installed-Size: 58
+Depends: libavfilter-extra9 (= 7:6.1.1-3ubuntu5+am6b21)
+Filename: pool/main/liba/libavfilter-extra/libavfilter-extra_6.1.1-3ubuntu5+am6b21_arm64.deb
+Size: 24482
+MD5sum: 601c870bd949fca987edf5e5d7f6d87f
+SHA1: 7e3fd50bccc09ee7096d2440de7afa5f8d76892b
+SHA256: c1e5bea9410eb1842522a6ece21b2249b2e9d791663453eed41253e6902c1e31
+SHA512: e6043a65c76d7bba5d6b871864902f1da9d3bc1b6af2408fcd418a3cb72dab24102437b45340583eaa1db63d76567639cbc4477b83c8b633cbc27c7cdec8a3f9
+Homepage: https://ffmpeg.org/
+Description: FFmpeg library with extra filters (metapackage)
+ FFmpeg is the leading multimedia framework, able to decode, encode, transcode,
+ mux, demux, stream, filter and play pretty much anything that humans and
+ machines have created. It supports the most obscure ancient formats up to the
+ cutting edge.
+ .
+ This metapackage depends on the latest version of the libavfilter variant
+ that offers additional filter support. Application packages can depend
+ on it if they require or suggest this variant in a robust manner.
+
+Package: libavfilter-extra9
+Architecture: arm64
+Version: 7:6.1.1-3ubuntu5+am6b21
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: ffmpeg
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Debian Multimedia Maintainers <debian-multimedia@lists.debian.org>
+Installed-Size: 12624
+Provides: libavfilter9 (= 7:6.1.1-3ubuntu5+am6b21)
+Depends: libass9 (>= 1:0.15.0), libavcodec60 (= 7:6.1.1-3ubuntu5+am6b21), libavformat60 (>= 7:6.0), libavutil58 (= 7:6.1.1-3ubuntu5+am6b21), libbs2b0 (>= 3.1.0+dfsg), libc6 (>= 2.38), libflite1 (>= 1.4-release-9~), libfontconfig1 (>= 2.12.6), libfreetype6 (>= 2.2.1), libfribidi0 (>= 0.19.2), libharfbuzz0b (>= 0.9.9), liblilv-0-0 (>= 0.14.2~dfsg0), libmysofa1 (>= 0.7~), libplacebo338 (>= 6.338.1), libpocketsphinx3 (>= 0.8.0+real5prealpha+1), libpostproc57 (>= 7:6.0), librubberband2 (>= 3.3.0+dfsg), libsphinxbase3t64 (>= 0.8+5prealpha), libstdc++6 (>= 13.1), libswresample4 (>= 7:6.0), libswscale7 (>= 7:6.0), libtesseract5 (>= 5.3.4), libva2 (>= 1.7.3), libvidstab1.1, libzimg2 (>= 0.3.1), libzmq5 (>= 3.2.3+dfsg), ocl-icd-libopencl1 | libopencl1, ocl-icd-libopencl1 (>= 1.0) | libopencl-1.2-1, zlib1g (>= 1:1.1.4)
+Conflicts: libavfilter9
+Filename: pool/main/liba/libavfilter-extra9/libavfilter-extra9_6.1.1-3ubuntu5+am6b21_arm64.deb
+Size: 4150964
+MD5sum: dbbf8b24f5e8b8f40efb1bb40c9c98a1
+SHA1: 34c507e156f0a8b310f5954850814dda0fd6c65a
+SHA256: d41ccf5565003f963a2afa927796de9e5b42098df11d1ba9b0923a314e8ef281
+SHA512: 9b1cd97bbd1aef2de49bed75cd2883c50ef7d82dc839de4841caae6f83dddfab43f55a53b1725a13f3c28dd79de0f8a40828ad34a189a124cdf86ac76154bc2b
+Homepage: https://ffmpeg.org/
+Description: FFmpeg library with extra media filters - runtime files
+ FFmpeg is the leading multimedia framework, able to decode, encode, transcode,
+ mux, demux, stream, filter and play pretty much anything that humans and
+ machines have created. It supports the most obscure ancient formats up to the
+ cutting edge.
+ .
+ This library provides a generic audio/video filtering framework containing
+ several filters, sources and sinks.
+ .
+ This package replaces the libavfilter6 package and contains the
+ following additional filters:
+ .
+  * Optical Character Recognition (uses Tesseract)
+ .
+ Because this package links against libraries that are licensed under
+ Apache License 2.0, the resulting binaries are distributed under the
+ GPL version 3 or later.
+
+Package: libavfilter9
+Architecture: arm64
+Version: 7:6.1.1-3ubuntu5+am6b21
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: ffmpeg
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Debian Multimedia Maintainers <debian-multimedia@lists.debian.org>
+Installed-Size: 12624
+Depends: libass9 (>= 1:0.15.0), libavcodec60 (= 7:6.1.1-3ubuntu5+am6b21), libavformat60 (>= 7:6.0), libavutil58 (= 7:6.1.1-3ubuntu5+am6b21), libbs2b0 (>= 3.1.0+dfsg), libc6 (>= 2.38), libflite1 (>= 1.4-release-9~), libfontconfig1 (>= 2.12.6), libfreetype6 (>= 2.2.1), libfribidi0 (>= 0.19.2), libharfbuzz0b (>= 0.9.9), liblilv-0-0 (>= 0.14.2~dfsg0), libmysofa1 (>= 0.7~), libplacebo338 (>= 6.338.1), libpocketsphinx3 (>= 0.8.0+real5prealpha+1), libpostproc57 (>= 7:6.0), librubberband2 (>= 3.3.0+dfsg), libsphinxbase3t64 (>= 0.8+5prealpha), libstdc++6 (>= 13.1), libswresample4 (>= 7:6.0), libswscale7 (>= 7:6.0), libva2 (>= 1.7.3), libvidstab1.1, libzimg2 (>= 0.3.1), libzmq5 (>= 3.2.3+dfsg), ocl-icd-libopencl1 | libopencl1, ocl-icd-libopencl1 (>= 1.0) | libopencl-1.2-1, zlib1g (>= 1:1.1.4)
+Filename: pool/main/liba/libavfilter9/libavfilter9_6.1.1-3ubuntu5+am6b21_arm64.deb
+Size: 4146038
+MD5sum: 029a455e7fcf88b736c45c2c5013feb7
+SHA1: 8e3f8b6eb7e59887f19dfc6103e31380d01618ac
+SHA256: f195943f6519629a57534aa0c9e35b1377307ae24d2a33b333bbfe317775691c
+SHA512: 5812fd943386aeaf1a0b268e45b67bedc9922d1db7b2c66260cc06e4a8c1070da36c59faf683a2e082c7104b938bb08e36d7026303745f452eadd0bd7a6baa5b
+Homepage: https://ffmpeg.org/
+Description: FFmpeg library containing media filters - runtime files
+ FFmpeg is the leading multimedia framework, able to decode, encode, transcode,
+ mux, demux, stream, filter and play pretty much anything that humans and
+ machines have created. It supports the most obscure ancient formats up to the
+ cutting edge.
+ .
+ This library provides a generic audio/video filtering framework containing
+ several filters, sources and sinks.
+ .
+ This package contains the runtime files.
+
+Package: libavformat60
+Architecture: arm64
+Version: 7:6.1.1-3ubuntu5+am6b21
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: ffmpeg
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Debian Multimedia Maintainers <debian-multimedia@lists.debian.org>
+Installed-Size: 2889
+Depends: libavcodec60 (= 7:6.1.1-3ubuntu5+am6b21), libavutil58 (= 7:6.1.1-3ubuntu5+am6b21), libbluray2 (>= 1:0.2.2), libbz2-1.0, libc6 (>= 2.38), libchromaprint1 (>= 1.3.2), libgme0 (>= 0.5.5), libgnutls30t64 (>= 3.8.1), libopenmpt0t64 (>= 0.3.0), librabbitmq4 (>= 0.6.0), librist4 (>= 0.2.6+dfsg), libsrt1.5-gnutls (>= 1.5.3), libssh-gcrypt-4 (>= 0.8.0), libxml2 (>= 2.7.4), libzmq5 (>= 4.0.1+dfsg), zlib1g (>= 1:1.2.0.2)
+Filename: pool/main/liba/libavformat60/libavformat60_6.1.1-3ubuntu5+am6b21_arm64.deb
+Size: 1193548
+MD5sum: 6c9b1da66b6bca77cde87470d1b6e7d2
+SHA1: 9d6a8ce88594cb75f828e7aae676a1bd305991f1
+SHA256: af6a1d42b074fbbd1c065ebbbd3457e6c7517983931125a65ac9410f84e6c5a5
+SHA512: 4445040efa3fb81473cdb6dcd011d971692f1a420e08a5e9c3c72b84b6b3a0016b4ba3c60554c3a45d03ec38e94a11427e097951323845253fef2255a4684f05
+Homepage: https://ffmpeg.org/
+Description: FFmpeg library with (de)muxers for multimedia containers - runtime files
+ FFmpeg is the leading multimedia framework, able to decode, encode, transcode,
+ mux, demux, stream, filter and play pretty much anything that humans and
+ machines have created. It supports the most obscure ancient formats up to the
+ cutting edge.
+ .
+ This library provides a generic framework for multiplexing and demultiplexing
+ (muxing and demuxing) audio, video and subtitle streams. It encompasses
+ multiple muxers and demuxers for multimedia container formats. It also
+ supports several input and output protocols to access a media resource.
+ .
+ This package contains the runtime files.
+
+Package: libavutil58
+Architecture: arm64
+Version: 7:6.1.1-3ubuntu5+am6b21
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: ffmpeg
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Debian Multimedia Maintainers <debian-multimedia@lists.debian.org>
+Installed-Size: 1052
+Depends: libc6 (>= 2.38), libdrm2 (>= 2.4.66), libva-drm2 (>= 1.3), libva-x11-2 (>= 1.3), libva2 (>= 2.1.0), libvdpau1 (>= 0.2), libx11-6, ocl-icd-libopencl1 | libopencl1, ocl-icd-libopencl1 (>= 1.0) | libopencl-1.2-1
+Filename: pool/main/liba/libavutil58/libavutil58_6.1.1-3ubuntu5+am6b21_arm64.deb
+Size: 388356
+MD5sum: 52120c4b9996d64ea78282962b1be53f
+SHA1: 0a75f141b75fd03f24c9a0a8cfb99ee51d2273f1
+SHA256: efe108546b85282fa90dcd73bd8b795746ccd8c96b803ebb78f3497391ff8b49
+SHA512: 5e99b189a5159bcd9da39f06b68a3bdc4f10696e097497e451de8f73efd2c3d854d05e8e690ba26fd4c02dcb74244e3c36d77bc64230ec3ca64d91f25d238a3f
+Homepage: https://ffmpeg.org/
+Description: FFmpeg library with functions for simplifying programming - runtime files
+ FFmpeg is the leading multimedia framework, able to decode, encode, transcode,
+ mux, demux, stream, filter and play pretty much anything that humans and
+ machines have created. It supports the most obscure ancient formats up to the
+ cutting edge.
+ .
+ This library is a utility library to aid portable multimedia programming.
+ It contains safe portable string functions, random number generators, data
+ structures, additional mathematics functions, cryptography and multimedia
+ related functionality (like enumerations for pixel and sample formats).
+ It is not a library for code needed by both libavcodec and libavformat.
+ The goal for this library is to be modular, small, efficient and useful.
+ .
+ This package contains the runtime files.
+
+Package: libpostproc57
+Architecture: arm64
+Version: 7:6.1.1-3ubuntu5+am6b21
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: ffmpeg
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Debian Multimedia Maintainers <debian-multimedia@lists.debian.org>
+Installed-Size: 133
+Depends: libavutil58 (>= 7:6.0), libc6 (>= 2.17)
+Filename: pool/main/libp/libpostproc57/libpostproc57_6.1.1-3ubuntu5+am6b21_arm64.deb
+Size: 49586
+MD5sum: 97715c9a004a57ea3a9a718a47c9dfd4
+SHA1: ce11d28c66b25124e88905da6bdbc246ae746517
+SHA256: 6bb5b0eb6903ff9fed4f256056ad9c172387664d1006149b99f604653ac8e0c6
+SHA512: 2a649e629cc9c4aa2f2cd0e2fa1599f72af8d56f608fdbfd01b5bea381d8ff2b1ca3dec8ff71c64560dea9bb9851135ec197535aa911d3c1e052c2df86afbb95
+Homepage: https://ffmpeg.org/
+Description: FFmpeg library for post processing - runtime files
+ FFmpeg is the leading multimedia framework, able to decode, encode, transcode,
+ mux, demux, stream, filter and play pretty much anything that humans and
+ machines have created. It supports the most obscure ancient formats up to the
+ cutting edge.
+ .
+ This library provides video post processing.
+ .
+ This package contains the runtime files.
+
+Package: libswresample4
+Architecture: arm64
+Version: 7:6.1.1-3ubuntu5+am6b21
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: ffmpeg
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Debian Multimedia Maintainers <debian-multimedia@lists.debian.org>
+Installed-Size: 198
+Depends: libavutil58 (>= 7:6.1), libc6 (>= 2.29), libsoxr0 (>= 0.1.0)
+Filename: pool/main/libs/libswresample4/libswresample4_6.1.1-3ubuntu5+am6b21_arm64.deb
+Size: 66224
+MD5sum: ec867ce4a382f15d6dfea20dfa7e1689
+SHA1: 763f028bf3a9677030f3afb948c002010adf7bd9
+SHA256: 43148f79a7e61ed00cebeb20ee76d6861f50f010cf7230b4f8880a1e16f1cece
+SHA512: 67e51d6d448f92a389ab797c144dddf5aa7f2cbd5507cdca09f38f212956974098fe9344ab3ab5b0a01281583638c11c4246eff835ef66112f977a6a099b9db8
+Homepage: https://ffmpeg.org/
+Description: FFmpeg library for audio resampling, rematrixing etc. - runtime files
+ FFmpeg is the leading multimedia framework, able to decode, encode, transcode,
+ mux, demux, stream, filter and play pretty much anything that humans and
+ machines have created. It supports the most obscure ancient formats up to the
+ cutting edge.
+ .
+ This library performs highly optimized audio resampling, rematrixing
+ and sample format conversion operations.
+ Specifically, this library performs the following conversions:
+  * Resampling is the process of changing the audio rate, for example from a
+    high sample rate of 44100Hz to 8000Hz. Audio conversion from high to low
+    sample rate is a lossy process. Several resampling options and algorithms
+    are available.
+  * Rematrixing is the process of changing the channel layout, for example from
+    stereo to mono. When the input channels cannot be mapped to the output
+    streams, the process is lossy, since it involves different gain factors
+    and mixing. Various other audio conversions (e.g. stretching and padding)
+    are enabled through dedicated options.
+  * Format conversion is the process of converting the type of samples, for
+    example from 16-bit signed samples to unsigned 8-bit or float samples.
+    It also handles packing conversion, when passing from packed layout (all
+    samples belonging to distinct channels interleaved in the same buffer), to
+    planar layout (all samples belonging to the same channel stored in a
+    dedicated buffer or "plane").
+ .
+ This package contains the runtime files.
+
+Package: libswscale7
+Architecture: arm64
+Version: 7:6.1.1-3ubuntu5+am6b21
+Multi-Arch: same
+Priority: optional
+Section: libs
+Source: ffmpeg
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Debian Multimedia Maintainers <debian-multimedia@lists.debian.org>
+Installed-Size: 582
+Depends: libavutil58 (= 7:6.1.1-3ubuntu5+am6b21), libc6 (>= 2.34)
+Filename: pool/main/libs/libswscale7/libswscale7_6.1.1-3ubuntu5+am6b21_arm64.deb
+Size: 181082
+MD5sum: 957b64954dd2aba9c56dcaaef02d8c64
+SHA1: ba2483cb223902232b0ba8015fd75df545ffc6e1
+SHA256: ec8b016e742e7c94798b674c062f2f11094ce41f0dc5a513139476965b575d4d
+SHA512: 4bce5c46d39a7b2fed93bac3ccaf6162ac4d15c2b70aebf4eae576a6bd95562c7e53dde15d5d0f88c1801c49d9af1290101a95b261054d3cb3ce937ae020ac2e
+Homepage: https://ffmpeg.org/
+Description: FFmpeg library for image scaling and various conversions - runtime files
+ FFmpeg is the leading multimedia framework, able to decode, encode, transcode,
+ mux, demux, stream, filter and play pretty much anything that humans and
+ machines have created. It supports the most obscure ancient formats up to the
+ cutting edge.
+ .
+ This library performs highly optimized image scaling and colorspace and pixel
+ format conversion operations.
+ Specifically, this library performs the following conversions:
+  * Rescaling is the process of changing the video size. Several rescaling
+    options and algorithms are available. This is usually a lossy process.
+  * Pixel format conversion is the process of converting the image format and
+    colorspace of the image, for example from planar YUV420P to RGB24 packed.
+    It also handles packing conversion, that is converts from packed layout
+    (all pixels belonging to distinct planes interleaved in the same buffer),
+    to planar layout (all samples belonging to the same plane stored in a
+    dedicated buffer or "plane"). This is usually a lossy process in case the
+    source and destination colorspaces differ.
+ .
+ This package contains the runtime files.
+
+Package: s922x-j-alsa-ucm-conf
+Architecture: all
+Version: 1.2.12+s922xj.202612180224.gitc8e11e4d
+Multi-Arch: foreign
+Priority: optional
+Section: sound
+Maintainer: S922X-J Maintainers <releases@s922x-j.github.io>
+Installed-Size: 40
+Depends: alsa-ucm-conf
+Enhances: alsa-ucm-conf
+Filename: pool/main/s/s922x-j-alsa-ucm-conf/s922x-j-alsa-ucm-conf_1.2.12+s922xj.202612180224.gitc8e11e4d_all.deb
+Size: 2126
+MD5sum: 22a9b45be22f69758ceb0b745a9868ef
+SHA1: ca54b69027a2d8ec3bc9ae1f99010353e622e631
+SHA256: 17c8775ecc8cac5b5547439ae9d8c437413f3af7abf1aef1ee0aaabd0e61716f
+SHA512: f35f2eac34b4a548715f615a07dccf6e4243ccea81f567c4318d2c888d7642286ac227792f9c1ee51503586a98578ea3751f274daf688870bcc785fe35483378
+Homepage: https://github.com/S922X-J/alsa-ucm-conf
+Description: Ugoos AM6B+ (S922X-J) ALSA UCM2 profiles
+ Additive ALSA Use Case Manager 2 profiles for the Ugoos AM6B+ axg-sound-card
+ (UGOOS-AM6B-PLUS): HDMI1 LPCM, HDMI2 IEC958/HBR passthrough, optical TOSLINK
+ S/PDIF, and Everest ES8388 3.5 mm analog line out. Does not overwrite any
+ files owned by Ubuntu's alsa-ucm-conf package.
+
+Package: s922x-j-archive-keyring
+Architecture: all
+Version: 2026.12.18.0224
+Multi-Arch: foreign
+Priority: optional
+Section: misc
+Maintainer: S922X-J Maintainers <releases@s922x-j.github.io>
+Installed-Size: 44
+Filename: pool/main/s/s922x-j-archive-keyring/s922x-j-archive-keyring_2026.12.18.0224_all.deb
+Size: 1758
+MD5sum: dd3468a12a1b00646be7c1305c044906
+SHA1: d0f22355baec57650bf6f2dfe444a3b5ef2a258b
+SHA256: 3247428a703b94e0d41438fd0b74e207ae93251eeba538dda9d128e26b7219fe
+SHA512: c103f659cc7e70f900a0eba45f38401fa0b9c9001e02cc83f833a125d85aa06ed8dd35cc09a39dbf471ecac6aa6aa10e19b500236cc5ef9c3366ad9d552c00b7
+Homepage: https://s922x-j.github.io/apt/
+Description: S922X-J APT archive signing key, DEB822 source, and pins
+ Installs the S922X-J Archive Signing Key (Ed25519), the DEB822 APT source
+ configuration for https://s922x-j.github.io/apt (Ubuntu Noble arm64), and
+ APT pin preferences (Origin "S922X-J", priority 650 default + priority 1001
+ for S922X-J FFmpeg/libav runtime packages to prevent upstream security
+ upgrades from clobbering V4L2-M2M DRM_PRIME / AM21C10 support).
+
+Package: s922x-j-mesa-panvk
+Architecture: arm64
+Version: 27.0.0~git202612180224.a8d8031a-3
+Priority: optional
+Section: libs
+Maintainer: S922X-J Maintainers <releases@s922x-j.github.io>
+Installed-Size: 34612
+Depends: libc6, libdisplay-info1, libdrm2, libegl1, libelf1t64 | libelf1, libexpat1, libgles2, libglvnd0, libstdc++6, libvulkan1, libwayland-client0, libwayland-server0, libx11-6, libx11-xcb1, libxcb-dri3-0, libxcb-glx0, libxcb-present0, libxcb-randr0, libxcb-shm0, libxcb-sync1, libxcb-xfixes0, libxext6, libxfixes3, libxshmfence1, libxxf86vm1, libzstd1, zlib1g
+Filename: pool/main/s/s922x-j-mesa-panvk/s922x-j-mesa-panvk_27.0.0~git202612180224.a8d8031a-3_arm64.deb
+Size: 8777662
+MD5sum: 457a0f352eaa23e0149edf1ee331c4ee
+SHA1: df7882e04af298af70049d49826fe313d306174f
+SHA256: 95e70ababa5f3ddbb65c0002054a57668547fed99bb78e0632262a33335538a3
+SHA512: fc4b054bcb6ab8f0fa2ad3857e5bc96841d346786139d7b41357aec1b8a3a6fc831992c6be6e5364a78782f6c316b6f38dadbb0f486013daf683ff2b3ea59815
+Homepage: https://github.com/S922X-J/mesa
+Description: Mesa Panfrost + panvk Bifrost v7 (Mali-G52) runtime for Ugoos AM6B+
+ Installs S922X-J/mesa (panvk-bifrost-v7) under /usr/local/lib/aarch64-linux-gnu
+ with ld.so.conf.d priority and system Vulkan ICD registration, enabling Vulkan
+ 1.3 panvk and Panfrost OpenGL ES on Mali-G52 (0x7212) with zero environment
+ variables and zero file conflicts with stock Ubuntu Noble Mesa packages.
+ Zero userspace Dolby Vision code.
+
+Package: s922x-j-tuning
+Architecture: all
+Version: 1.0.0+s922xj.202612180224.git66f37bca
+Multi-Arch: foreign
+Priority: optional
+Section: admin
+Maintainer: S922X-J Maintainers <releases@s922x-j.github.io>
+Installed-Size: 108
+Filename: pool/main/s/s922x-j-tuning/s922x-j-tuning_1.0.0+s922xj.202612180224.git66f37bca_all.deb
+Size: 5444
+MD5sum: fd7a796d1cf2531af0acf7138869671e
+SHA1: 94bc6b55066ca1e251f282e378b61f4ad71deb86
+SHA256: 9bda194f102b48574e4549eab4b4abdc244fc431fbb9b03eee5d180774071d8d
+SHA512: 1c46b63c3db4a53f0b6f374460dbccb3a3d552e826843e626bbdb6277f78ccd147369e265a061f8dfef3607d8d5a910d114a705ee94ee82f711535a3bc16af69
+Homepage: https://github.com/S922X-J/apt
+Description: S922X-J Cortex-A73 IRQ affinity and persistent Mesa shader cache tuning
+ Installs a systemd service and udev rules that pin GPU (panfrost), video
+ decoder (meson-vdec), Ethernet (eth0/end0/stmmac), and USB3 (xhci) IRQs off
+ CPU0 (Cortex-A53) onto big Cortex-A73 cores (CPU2-CPU5), together with
+ persistent Mesa shader cache defaults and reference Wayland overlay mpv
+ profiles. Zero userspace Dolby Vision code.
+
+Package: vkmark
+Architecture: arm64
+Version: 2025.01+git202612180224.83a128d6-1
+Priority: optional
+Section: utils
+Maintainer: S922X-J Maintainers <releases@s922x-j.github.io>
+Installed-Size: 3368
+Depends: libassimp5 (>= 5.2.5~ds0), libc6 (>= 2.34), libdrm2 (>= 2.4.62), libgbm1 (>= 17.1.0~rc2), libgcc-s1 (>= 3.3.1), libstdc++6 (>= 11), libvulkan1 (>= 1.2.131.2), libwayland-client0 (>= 1.20.0), libxcb-icccm4 (>= 0.4.1), libxcb1
+Filename: pool/main/v/vkmark/vkmark_2025.01+git202612180224.83a128d6-1_arm64.deb
+Size: 962082
+MD5sum: 4e86aff76343802c7c4b395a2272a2d2
+SHA1: 6d4ccd868abafa0286156d4fb9cbd4597c6fbd5e
+SHA256: d2cbde9ac6d08f01ef55521492aff37d92e46cf1182bc3f439993e65e34b86c1
+SHA512: e30a88e341ddf0e964d9db3d889f1ad1e894a5ec72858a2aee9f7cf792015557514db28834e2a940e4604a06c8ec8d26c34f0191b345cd835e995a5387c88667
+Homepage: https://github.com/vkmark/vkmark
+Description: Vulkan benchmarking suite (fresh upstream master for S922X-J)
+ Built from upstream vkmark/vkmark master with VK_KHR_display winsys support
+ and critical Vulkan synchronization fixes absent from Ubuntu Noble's 2022
+ snapshot (per-image UBOs fd2d79800d, per-image acquire fences 956e1458eb /
+ e96d224c17, and fragment stage flag 9815371720).
+ Zero userspace Dolby Vision code.
+
